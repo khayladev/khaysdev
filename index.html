@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b1b">
+<title>KHAYSDEV — Kayy AI V2 Premium & VVIP</title>
+<style>
+:root{--bg:#080b1b;--panel:#111832;--panel2:#151f40;--text:#f5f7ff;--muted:#aab5d4;--cyan:#55e6ff;--purple:#9b7bff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#22235a 0%,#0b1026 42%,var(--bg) 78%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.page{width:min(100%,520px);margin:auto;padding:22px 16px 38px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.logo{font-weight:900;color:white;letter-spacing:3px}
+.pill{border:1px solid rgba(85,230,255,.35);color:var(--cyan);padding:7px 10px;border-radius:99px;font-size:10px}
+.hero{text-align:center;padding:42px 8px 30px}
+.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 45px #7d75ff55;font-size:30px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(34px,10vw,52px);line-height:.98;margin:12px 0;background:linear-gradient(100deg,#fff 15%,#8cefff 52%,#b99cff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-2px}
+.hero p{color:var(--muted);line-height:1.65;font-size:14px;max-width:390px;margin:14px auto 0}
+.cta{display:inline-block;margin-top:22px;text-decoration:none;color:#07101d;font-weight:900;background:linear-gradient(100deg,var(--cyan),#b7a0ff);padding:13px 20px;border-radius:13px}
+.section{margin-top:22px}
+.section-title{font-size:18px;margin:0 0 5px}
+.section-sub{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.card{background:linear-gradient(145deg,rgba(25,36,72,.96),rgba(13,19,42,.96));border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0003}
+.card.featured{border-color:#8c7cff88;box-shadow:0 0 28px #826dff20}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tag{font-size:9px;letter-spacing:1px;color:var(--cyan);font-weight:800}
+h3{margin:5px 0 7px;font-size:18px}
+.desc{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.price{white-space:nowrap;font-size:19px;font-weight:900;color:white}
+.price small{display:block;text-align:right;color:var(--muted);font-size:9px;font-weight:500}
+ul.features{padding-left:18px;margin:13px 0;color:#dbe3ff;font-size:12px;line-height:1.9}
+.order-btn{width:100%;border:0;border-radius:12px;padding:13px 14px;margin-top:7px;background:linear-gradient(100deg,var(--cyan),#a994ff);color:#081021;font-size:13px;font-weight:900;cursor:pointer}
+.order-btn:active{transform:scale(.99)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{padding:14px;border-radius:16px;background:rgba(19,28,58,.9);border:1px solid var(--line);min-width:0}
+.mini h3{font-size:13px;line-height:1.35;min-height:34px}
+.mini .price{font-size:17px;color:var(--cyan)}
+.mini p{font-size:10px;color:var(--muted);line-height:1.5;min-height:30px}
+.mini .order-btn{font-size:11px;padding:11px 7px}
+.steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start;margin:13px 0;color:#dce4ff;font-size:12px;line-height:1.6}
+.steps li:before{content:counter(step);flex:0 0 25px;height:25px;border-radius:9px;display:grid;place-items:center;background:#242e5a;color:var(--cyan);font-weight:900}
+.note{font-size:10px;color:var(--muted);line-height:1.6;border-left:2px solid var(--purple);padding-left:10px;margin-top:14px}
+footer{text-align:center;color:#7f8bad;font-size:10px;padding:26px 0 4px;letter-spacing:1px}
+.modal-backdrop{position:fixed;inset:0;background:#02040bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,390px);background:#111a36;border:1px solid #7183cb66;border-radius:22px;padding:22px;box-shadow:0 20px 80px #0009}
+.modal h2{margin:0 0 7px;font-size:20px}
+.modal p{color:var(--muted);font-size:12px;line-height:1.6}
+.codebox{background:#080e22;border:1px dashed #6d8cae;border-radius:12px;padding:15px;text-align:center;color:var(--cyan);font-weight:900;font-size:17px;letter-spacing:1px;overflow-wrap:anywhere;margin:15px 0}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.modal-actions button,.modal-actions a{border:0;border-radius:11px;padding:12px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-size:12px}
+.copy{background:linear-gradient(100deg,var(--cyan),#b6a0ff);color:#07101d}
+.close{background:#263153;color:white}
+.toast{min-height:16px;text-align:center;color:var(--cyan);font-size:11px;margin-top:10px}
+@media(min-width:600px){body{padding:24px 0}.page{border:1px solid #ffffff12;border-radius:28px;min-height:100vh;background:#080b1b88}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><div class="logo">KHAYSDEV</div><div class="pill">CREATIVE • AI • WEB</div></div>
+
+  <header class="hero">
+    <div class="orb">✦</div>
+    <div class="eyebrow">CREATE YOUR NEXT MASTERPIECE</div>
+    <h1>ANIMASI VIRAL,<br>NGGAK KAKU!</h1>
+    <p>Mau mulai belajar bikin animasi yang lagi viral? Sini pakai <b>Kayy AI V2 Premium & VVIP Access</b>. Kembangkan ide, buat animasi, dan mulai berkreasi!</p>
+    <a class="cta" href="#paket">LIHAT PILIHAN PAKET ↓</a>
+  </header>
+
+  <section class="section" id="paket">
+    <h2 class="section-title">Akses Kayy AI V2</h2>
+    <p class="section-sub">Pilih akses sesuai kebutuhanmu, lalu tekan tombol untuk menampilkan kode order.</p>
+
+    <article class="card">
+      <div class="card-head">
+        <div><div class="tag">ACCESS 01 • STANDARD</div><h3>Premium Access</h3><p class="desc">Akses standar untuk mulai berkreasi.</p></div>
+        <div class="price">Rp30.000<small>/ paket</small></div>
+      </div>
+      <ul class="features"><li>25.000 token</li><li>Masa akses setengah hari</li><li>Cocok untuk mencoba dan belajar</li></ul>
+      <button class="order-btn" onclick="showCode('PREMIUM','KHAYS-PREMIUM-25K','Premium Access — 25.000 token / setengah hari')">PILIH PREMIUM</button>
+    </article>
+
+    <article class="card featured">
+      <div class="card-head">
+        <div><div class="tag">ACCESS 02 • VIP EXPERIENCE</div><h3>VVIP Access</h3><p class="desc">Akses lebih lengkap untuk kreasi animasi.</p></div>
+        <div class="price">Rp100.000<small>/ 24 jam</small></div>
+      </div>
+      <ul class="features"><li>50.000 token</li><li>Masa akses 24 jam</li><li>Fitur suara dan animasi 3D</li><li>Animasi brick / Roblox dan fitur lainnya</li></ul>
+      <button class="order-btn" onclick="showCode('VVIP','KHAYS-VVIP-50K','VVIP Access — 50.000 token / 24 jam')">PILIH VVIP</button>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Paket Website & Developer</h2>
+    <p class="section-sub">Bangun dan kembangkan website-mu sendiri bersama KHAYSDEV.</p>
+    <div class="grid">
+      <article class="mini"><div class="tag">DOMAIN</div><h3>Upgrade Domain</h3><div class="price">Rp145K</div><p>Ubah alamat HTML menjadi HTTPS.</p><button class="order-btn" onclick="showCode('UPGRADE DOMAIN','KHAYS-DOMAIN-145K','Upgrade Domain — Rp145.000')">PILIH PAKET</button></article>
+      <article class="mini"><div class="tag">SOURCE CODE</div><h3>Upgrade Kode</h3><div class="price">Rp190K</div><p>Upgrade dengan kode yang lebih bagus.</p><button class="order-btn" onclick="showCode('UPGRADE KODE','KHAYS-KODE-190K','Upgrade Kode — Rp190.000')">PILIH PAKET</button></article>
+      <article class="mini"><div class="tag">CODE</div><h3>Buy Code</h3><div class="price">Rp50K</div><p>Pembelian kode website.</p><button class="order-btn" onclick="showCode('BUY CODE','KHAYS-BUYCODE-50K','Buy Code — Rp50.000')">PILIH PAKET</button></article>
+      <article class="mini"><div class="tag">DEVELOPER</div><h3>Web Developer & API Key</h3><div class="price">Rp250K</div><p>Paket developer dan API key.</p><button class="order-btn" onclick="showCode('WEB DEVELOPER & API KEY','KHAYS-DEV-API-250K','Web Developer & API Key — Rp250.000')">PILIH PAKET</button></article>
+    </div>
+    <article class="card featured">
+      <div class="tag">BEST VALUE • ALL IN</div>
+      <h3>Paket All In</h3>
+      <p class="desc">Dapatkan semua paket dalam satu pilihan. Tinggal terima beres!</p>
+      <div class="price" style="margin-top:12px">Rp440K</div>
+      <button class="order-btn" onclick="showCode('PAKET ALL IN','KHAYS-ALLIN-440K','Paket All In — Rp440.000')">PILIH PAKET ALL IN</button>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Cara Order</h2>
+    <p class="section-sub">Ikuti langkah mudah berikut untuk melakukan pemesanan.</p>
+    <ol class="steps">
+      <li>Pilih paket yang ingin kamu order, lalu tekan tombolnya.</li>
+      <li>Buka TikTok <b>@kayymochioreo</b> dan ketik <b>“Mau Order”</b>.</li>
+      <li>Kirim kode order yang muncul setelah memilih paket.</li>
+      <li>Lakukan pembayaran, lalu tunggu sampai pesanan selesai.</li>
+    </ol>
+    <p class="note">Pastikan detail paket dan ketersediaan layanan dikonfirmasi terlebih dahulu sebelum melakukan pembayaran.</p>
+  </section>
+
+  <a class="cta" style="display:block;text-align:center;margin:18px 0 0" href="https://www.tiktok.com/@kayymochioreo" target="_blank" rel="noopener noreferrer">HUBUNGI KHAYSDEV DI TIKTOK ↗</a>
+  <footer>© KHAYSDEV • CREATE. ANIMATE. INNOVATE.</footer>
+</main>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="tag">ORDER CODE GENERATED</div>
+    <h2 id="modalTitle">Kode Order Kamu</h2>
+    <p id="modalDesc">Salin kode ini dan kirim melalui chat TikTok KHAYSDEV.</p>
+    <div class="codebox" id="orderCode"></div>
+    <div class="modal-actions">
+      <button class="copy" onclick="copyCode()">SALIN KODE</button>
+      <a class="copy" href="https://www.tiktok.com/@kayymochioreo" target="_blank" rel="noopener noreferrer">CHAT TIKTOK</a>
+      <button class="close" onclick="closeModal()" style="grid-column:1/-1">TUTUP</button>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+let currentCode = "";
+function showCode(name, code, detail){
+  currentCode = code;
+  document.getElementById("modalTitle").textContent = "Kode Order: " + name;
+  document.getElementById("modalDesc").textContent = detail + ". Salin kode ini dan kirim melalui chat TikTok KHAYSDEV.";
+  document.getElementById("orderCode").textContent = code;
+  document.getElementById("toast").textContent = "";
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+async function copyCode(){
+  const toast = document.getElementById("toast");
+  try{
+    await navigator.clipboard.writeText(currentCode);
+    toast.textContent = "Kode berhasil disalin!";
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=currentCode;document.body.appendChild(area);area.select();
+    document.execCommand("copy");area.remove();
+    toast.textContent = "Kode disalin. Jika belum, tekan lama lalu salin.";
+  }
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
